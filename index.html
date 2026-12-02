@@ -26,13 +26,14 @@
     <div><i aria-hidden="true">◴</i><span>First uncovered day<strong id="timelineEmpty"></strong></span></div>
   </div>
   <div class="grid">
-    <article class="card daily"><p class="eyebrow">Daily routine</p><h2>Today’s check-in</h2><p id="checkDetail"></p><div id="week" class="week"></div><button id="check" class="dark"></button></article>
+    <article class="card daily"><p class="eyebrow">Daily routine</p><h2>Today’s check-in</h2><p id="checkDetail"></p><div id="week" class="week" aria-label="This week’s check-ins"></div><p class="week-hint">Missed a day? Tap it to log it, or tap again to undo.</p><button id="check" class="dark"></button></article>
     <article class="card travel"><p class="eyebrow">Trip coverage</p><h2 id="tripTeaser"></h2><p id="tripSummary"></p><div id="overviewMeter"></div><a class="plain" href="#trips">Explore packing plan</a></article>
   </div>
   <div class="grid secondary">
     <article class="card"><p class="eyebrow">Resupply</p><h2 id="refillTitle"></h2><p id="refillDetail"></p><div class="actions"><a class="dark link" href="https://manmatters.com/dp/p-hair-gummies/2025042" target="_blank" rel="noopener">Shop Man Matters</a><button class="plain" id="refillCal">Calendar reminder</button></div></article>
     <article class="card journal-card"><p class="eyebrow">Routine journal</p><h2>Your latest observation</h2><blockquote id="latestNote"></blockquote><a class="plain" href="#journal">Open journal</a></article>
   </div>
+  <article class="card tip-card" aria-live="polite"><div class="tip-icon" aria-hidden="true">✿</div><div><p class="eyebrow">Hair-friendly habit of the day</p><h2 id="tipTitle"></h2><p id="tipBody"></p><div class="actions"><button id="nextTip" class="plain">Show another tip</button></div><p class="tip-note">General wellness tips, not medical advice. If you notice sudden or patchy hair loss, talk to a doctor.</p></div></article>
 </section>
 <section id="trips" hidden>
   <div class="grid planning"><article class="card"><p class="eyebrow">Travel dates</p><h2>Plan time away</h2><p>Change your dates to see what fits in your pack.</p>

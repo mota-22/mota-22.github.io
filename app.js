@@ -74,9 +74,13 @@ function renderWeek(day) {
   const fragment = document.createDocumentFragment();
   for (let d = day-6; d <= day; d++) {
     const done = !!pack.logs[iso(d)];
-    const item = document.createElement("span");
+    const item = document.createElement("button");
+    item.type = "button";
     item.className = "day" + (done ? " done" : "") + (d === day ? " current" : "");
-    item.setAttribute("aria-label", fmt(d) + (done ? ", logged" : ", no check-in"));
+    item.setAttribute("aria-label", fmt(d) + (done ? ", logged. Tap to undo" : ", no check-in. Tap to log"));
+    item.setAttribute("aria-pressed", String(done));
+    item.title = done ? "Undo " + fmt(d) : "Log " + fmt(d);
+    item.onclick = () => toggleDay(d);
     const weekday = new Intl.DateTimeFormat("en", {weekday:"short",timeZone:"UTC"}).format(d*DAY);
     item.textContent = d === day ? "Today" : weekday;
     const status = document.createElement("b");
@@ -215,6 +219,7 @@ function render() {
   text("check", f.checked ? "Undo today’s check-in" : pack.count < pack.daily ? "Too few gummies to log" : "Log today’s routine");
   $("check").disabled = !f.checked && pack.count < pack.daily;
   renderWeek(day);
+  renderTip();
   text("refillTitle", f.order <= day ? "Time to reorder" : "Reorder by " + fmt(f.order));
   let detail = "Your first uncovered day is " + fmt(f.empty) + ", assuming your usual routine. Allow " + unit(pack.lead,"day") + " for delivery.";
   if (f.travel?.missing && pack.trip.depart >= day && pack.trip.depart < f.empty)
@@ -250,18 +255,45 @@ $("packForm").onsubmit = e => {
   $("packDialog").close();
   save("Pack updated.");
 };
-$("check").onclick = () => {
-  const key = iso(today());
+function toggleDay(d) {
+  const key = iso(d);
+  const name = d === today() ? "today" : fmt(d);
   if (pack.logs[key]) {
     pack.count += pack.logs[key];
     delete pack.logs[key];
-    save("Check-in undone. Gummies returned to the count.");
+    save("Check-in for " + name + " removed. Gummies returned to the count.");
   } else if (pack.count >= pack.daily) {
     pack.count -= pack.daily;
     pack.logs[key] = pack.daily;
-    save("Today’s check-in saved.");
+    save("Check-in for " + name + " saved.");
+  } else {
+    notify("Not enough gummies in your count to log " + name + ". Adjust your supply first.");
   }
-};
+}
+$("check").onclick = () => toggleDay(today());
+
+const TIPS = [
+  ["Start the day with protein", "Hair is built mostly from keratin, a protein. Add eggs, Greek yogurt, paneer, tofu or sprouts to breakfast."],
+  ["A handful of nuts and seeds", "Almonds, walnuts, pumpkin and flax seeds bring zinc, vitamin E and healthy fats. Keep a small jar next to your gummies."],
+  ["Eat your iron", "Spinach, lentils, chickpeas and beans supply iron, which helps carry oxygen to hair follicles. Low iron is a common cause of shedding."],
+  ["Pair iron with vitamin C", "A squeeze of lemon on your dal or salad, or an orange or amla after a meal, helps your body absorb iron from plant foods."],
+  ["Add colourful fruit", "Berries, guava, papaya and oranges are rich in vitamin C and antioxidants, which your body uses to make collagen."],
+  ["Omega-3 twice a week", "Salmon, mackerel or sardines, or walnuts and chia seeds if you are vegetarian, support a healthy scalp."],
+  ["Orange vegetables", "Carrots, sweet potatoes and pumpkin give beta-carotene for vitamin A. Food is the best source: too much vitamin A from supplements can cause hair loss."],
+  ["Keep a water bottle close", "Steady sips through the day keep you hydrated, and they are an easy cue to remember your routine."],
+  ["Protect your sleep", "Aim for 7 to 9 hours. Hair growth and repair happen on your body’s overnight schedule."],
+  ["Check before you double up", "Hair gummies often already contain biotin and zinc. Read the label before adding another supplement with the same nutrients."],
+  ["Take a 10-minute walk", "Long stretches of stress can trigger temporary shedding. A short walk or a few deep breaths each day helps."],
+  ["Go easy on heat and tight styles", "Let hair air-dry when you can and avoid pulling it tight. Gentle care keeps strands from breaking."]
+];
+let tipShift = 0;
+function renderTip() {
+  const n = TIPS.length;
+  const [title, body] = TIPS[((today() + tipShift) % n + n) % n];
+  text("tipTitle", title);
+  text("tipBody", body);
+}
+$("nextTip").onclick = () => { tipShift++; renderTip(); };
 $("tripForm").elements.depart.oninput = e => {
   $("tripForm").elements.back.min = e.target.value;
   previewTrip();

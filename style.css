@@ -86,6 +86,14 @@ h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.8rem, 2.8vw
 .day b { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 50%; background: #f2eee7; }
 .day.done b { background: #e7ebd9; color: var(--moss); }
 .day.current b { outline: 1px dashed #7a605d; outline-offset: 3px; }
+button.day { background: transparent; padding: .25rem 0; font-weight: 400; border-radius: 12px; }
+button.day:hover b { box-shadow: 0 0 0 2px #b9a79f; }
+button.day:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
+.card p.week-hint { font-size: .82rem; margin: -.6rem 0 1.1rem; }
+.tip-card { display: flex; gap: 1.2rem; align-items: flex-start; margin-top: 1.25rem; background: var(--sage); border-color: #d3dcc4; }
+.tip-icon { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #fffefb; color: var(--moss); font-size: 1.6rem; }
+.tip-card .actions { margin-top: .6rem; }
+.card p.tip-note { font-size: .78rem; margin-top: .8rem; }
 .checked { background: var(--moss); }
 .journal-card { background: #f1eaf1; }
 blockquote { margin: 1rem 0; font: italic 1.3rem/1.4 var(--serif); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
