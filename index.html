@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcf9f4"><meta name="description" content="Plan your Man Matters gummy supply at home and away.">
+<title>Carrywell · Routine companion</title>
+<link rel="stylesheet" href="./style.css"><script defer src="./app.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="#overview"><i class="mark" aria-hidden="true"><i></i></i>Carrywell</a>
+<nav aria-label="Main"><a href="#overview">Overview</a><a href="#trips">Trip planner</a><a href="#journal">Journal</a></nav>
+<button id="setup" class="outline">Set up my pack</button></div></header>
+<main id="main" tabindex="-1"><div class="pagehead"><div><p class="eyebrow" id="today"></p><h1 id="title">Routine overview</h1></div><span id="mode" class="mode"></span></div>
+<section id="overview">
+  <article class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Man Matters · Hair gummies</p>
+      <h2 id="forecast"></h2>
+      <p id="forecastDetail"></p>
+      <div class="hero-actions"><a class="dark link" href="#trips">Try the trip planner</a><button class="plain" id="edit">Adjust supply</button></div>
+    </div>
+    <div class="hero-image" role="img" aria-label="An open travel pouch with a gummy jar, packed for a trip"></div>
+  </article>
+  <div class="itinerary" aria-label="Supply timeline">
+    <div><i aria-hidden="true">◷</i><span>Reorder by<strong id="timelineOrder"></strong></span></div>
+    <div><i aria-hidden="true">▣</i><span>Next departure<strong id="timelineTrip"></strong></span></div>
+    <div><i aria-hidden="true">◴</i><span>First uncovered day<strong id="timelineEmpty"></strong></span></div>
+  </div>
+  <div class="grid">
+    <article class="card daily"><p class="eyebrow">Daily routine</p><h2>Today’s check-in</h2><p id="checkDetail"></p><div id="week" class="week"></div><button id="check" class="dark"></button></article>
+    <article class="card travel"><p class="eyebrow">Trip coverage</p><h2 id="tripTeaser"></h2><p id="tripSummary"></p><div id="overviewMeter"></div><a class="plain" href="#trips">Explore packing plan</a></article>
+  </div>
+  <div class="grid secondary">
+    <article class="card"><p class="eyebrow">Resupply</p><h2 id="refillTitle"></h2><p id="refillDetail"></p><div class="actions"><a class="dark link" href="https://manmatters.com/dp/p-hair-gummies/2025042" target="_blank" rel="noopener">Shop Man Matters</a><button class="plain" id="refillCal">Calendar reminder</button></div></article>
+    <article class="card journal-card"><p class="eyebrow">Routine journal</p><h2>Your latest observation</h2><blockquote id="latestNote"></blockquote><a class="plain" href="#journal">Open journal</a></article>
+  </div>
+</section>
+<section id="trips" hidden>
+  <div class="grid planning"><article class="card"><p class="eyebrow">Travel dates</p><h2>Plan time away</h2><p>Change your dates to see what fits in your pack.</p>
+    <form id="tripForm"><div class="date-pair"><label>Departure<input type="date" name="depart" required></label><label>Return<input type="date" name="back" required></label></div>
+    <label class="range-label" for="duration">Try a trip length <output id="durationText" for="duration"></output></label><input type="range" id="duration" min="1" max="30" value="9">
+    <div class="range-scale"><span>1 day</span><span id="rangeEnd">30 days</span></div>
+    <button class="dark">Save trip plan</button></form></article>
+    <article class="card travel result" aria-live="polite"><p class="eyebrow" id="packingLabel">Packing forecast</p><h2 id="packTitle"></h2><div id="plannerMeter"></div><p id="packBody"></p>
+    <div id="tripActions" class="actions"><button id="packCal" class="dark">Packing reminder</button><button id="removeTrip" class="plain">Remove trip</button></div></article></div>
+</section>
+<section id="journal" hidden><div class="grid planning"><article class="card"><p class="eyebrow">Personal observations</p><h2>Add a journal entry</h2><p>What have you noticed about your routine or your hair since your last entry?</p><form id="noteForm"><label>Date<input type="date" name="date" required></label><label>Your observation<textarea name="body" maxlength="800" required rows="4" placeholder="What felt easier or different this week?"></textarea></label><button class="dark">Save entry</button></form></article><article class="card"><p class="eyebrow">History</p><h2>Past observations</h2><div id="entries"></div></article></div></section>
+</main><footer><b>Carrywell</b><span>Independent companion for Man Matters hair gummies</span></footer>
+<dialog id="packDialog" aria-labelledby="dlgTitle"><form id="packForm"><div class="dialoghead"><h2 id="dlgTitle"></h2><button type="button" id="close" aria-label="Close">×</button></div><p id="dlgIntro"></p><label>Gummies currently in your pack<input type="number" name="count" min="0" max="9999" step="1" required></label><label>Gummies in your usual daily routine<input type="number" name="daily" min="1" max="99" step="1" required></label><label>Expected delivery time (days)<input type="number" name="lead" min="0" max="180" step="1" required></label><button class="dark">Save my pack</button></form></dialog>
+<div id="toast" role="status"></div><noscript>Enable JavaScript to use your pack planner.</noscript>
+</body></html>
