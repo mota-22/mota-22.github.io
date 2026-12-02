@@ -289,21 +289,46 @@ $("noteForm").onsubmit = e => {
   fields.body.value = "";
   save("Journal entry saved.");
 };
-function calendar(day, label, id) {
-  const date = d => iso(d).replaceAll("-","");
+const calDate = d => iso(d).replaceAll("-","");
+function downloadIcs(day, label, details, id) {
   const stamp = new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const esc = s => s.replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, "\\n");
   const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Carrywell//Routine planner//EN","BEGIN:VEVENT",
-    "UID:" + id + "-" + date(day) + "@carrywell.local","DTSTAMP:" + stamp,"DTSTART;VALUE=DATE:" + date(day),
-    "DTEND;VALUE=DATE:" + date(day+1),"SUMMARY:" + label,"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY",
-    "DESCRIPTION:" + label,"END:VALARM","END:VEVENT","END:VCALENDAR",""];
+    "UID:" + id + "-" + calDate(day) + "@carrywell.local","DTSTAMP:" + stamp,"DTSTART;VALUE=DATE:" + calDate(day),
+    "DTEND;VALUE=DATE:" + calDate(day+1),"SUMMARY:" + esc(label),"DESCRIPTION:" + esc(details),
+    "BEGIN:VALARM","TRIGGER:PT9H","ACTION:DISPLAY","DESCRIPTION:" + esc(label),"END:VALARM","END:VEVENT","END:VCALENDAR",""];
   const url = URL.createObjectURL(new Blob([lines.join("\r\n")],{type:"text/calendar;charset=utf-8"}));
   const a = document.createElement("a");
   a.href = url; a.download = "carrywell-" + id + ".ics"; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 3000);
-  notify("Open the downloaded event in your calendar.");
 }
-$("refillCal").onclick = () => calendar(Math.max(today(),forecast(today()).order),"Reorder Man Matters hair gummies","refill");
-$("packCal").onclick = () => calendar(Math.max(today(),pack.trip.depart-1),"Pack " + unit(forecast(today()).travel.needed,"gummy") + " for your trip","packing");
+function googleLink(day, label, details) {
+  const params = new URLSearchParams({action:"TEMPLATE", text:label, dates:calDate(day) + "/" + calDate(day+1), details});
+  return "https://calendar.google.com/calendar/render?" + params;
+}
+let calEvent = null;
+function calendar(day, label, details, id) {
+  calEvent = {day, label, details, id};
+  text("calIntro", "“" + label + "” on " + longDate.format(day*DAY) + ". Choose where to save it.");
+  $("calGoogle").href = googleLink(day, label, details);
+  $("calDialog").showModal();
+}
+$("calClose").onclick = () => $("calDialog").close();
+$("calDialog").onclick = e => { if (e.target === $("calDialog")) $("calDialog").close(); };
+$("calGoogle").onclick = () => { $("calDialog").close(); notify("Click Save in Google Calendar to add the reminder."); };
+$("calIcs").onclick = () => {
+  downloadIcs(calEvent.day, calEvent.label, calEvent.details, calEvent.id);
+  $("calDialog").close();
+  notify("Open the downloaded event to add it to your calendar.");
+};
+const SHOP = "https://manmatters.com/dp/p-hair-gummies/2025042";
+$("refillCal").onclick = () => calendar(Math.max(today(),forecast(today()).order),"Reorder Man Matters hair gummies",
+  "Time to reorder so your supply doesn’t run out. Allow " + unit(pack.lead,"day") + " for delivery.\n\nShop: " + SHOP + "\nPlanner: " + location.origin + location.pathname,"refill");
+$("packCal").onclick = () => {
+  const need = forecast(today()).travel.needed;
+  calendar(Math.max(today(),pack.trip.depart-1),"Pack " + unit(need,"gummy") + " for your trip",
+    "Your trip runs " + fmt(pack.trip.depart) + " – " + fmt(pack.trip.back) + ". Pack " + unit(need,"gummy") + " for the days away.\n\nPlanner: " + location.origin + location.pathname,"packing");
+};
 window.addEventListener("hashchange", () => {route(); window.scrollTo(0,0);});
 window.addEventListener("storage", e => {
   if (e.key === KEY) {pack = load(); demo = !pack; pack ??= sample(); render();}
